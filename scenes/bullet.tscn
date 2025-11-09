@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://lsmw1kl4h4uv"]
+
+[ext_resource type="Script" uid="uid://dbdnivymibwe" path="res://scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="PackedScene" uid="uid://bkcgumjkjyb66" path="res://scenes/cannon.tscn" id="2_eoqba"]
+[ext_resource type="Texture2D" uid="uid://dv6rx85s1gy3i" path="res://assests/ballBlue_10.png" id="2_l5glv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eoqba"]
+radius = 3.0
+
+[node name="bullet" type="Area2D"]
+script = ExtResource("1_y25gk")
+weapon_parent = ExtResource("2_eoqba")
+bullet_damage = -0.075
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_eoqba")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_l5glv")

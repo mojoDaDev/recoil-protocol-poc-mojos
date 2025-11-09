@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkcgumjkjyb66"]
+
+[ext_resource type="Script" uid="uid://ctuficjq4tu17" path="res://scripts/cannon.gd" id="1_pxhkx"]
+[ext_resource type="Texture2D" uid="uid://blqm0e7gm75u3" path="res://assests/Bouncy Platform Medium.png" id="1_xuqfy"]
+[ext_resource type="PackedScene" uid="uid://lsmw1kl4h4uv" path="res://scenes/bullet.tscn" id="2_yjxeu"]
+
+[node name="cannon" type="Node2D"]
+script = ExtResource("1_pxhkx")
+bullet_scene = ExtResource("2_yjxeu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(6.8083344, 0, 6.8083344, 1)
+position = Vector2(3.0000002, 0)
+scale = Vector2(0.03, 0.012)
+texture = ExtResource("1_xuqfy")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(6, 0)

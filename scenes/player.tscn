@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://btbw7vb8rbcn5"]
+
+[ext_resource type="Texture2D" uid="uid://qfo10uk3i3fg" path="res://assests/ship_2.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://b6t6bcykfnhmw" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://bkcgumjkjyb66" path="res://scenes/cannon.tscn" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://cyqrws7q1mect" path="res://scenes/railgun.tscn" id="3_dqkch"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2brh"]
+radius = 6.0207973
+
+[node name="Player" type="CharacterBody2D"]
+top_level = true
+scale = Vector2(3, 3)
+script = ExtResource("1_qhqgy")
+canon_scene = ExtResource("2_g2els")
+railgun_scene = ExtResource("3_dqkch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_g2brh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.5254902, 1, 0.7176471, 1)
+rotation = 1.5707964
+texture = ExtResource("1_3vyb7")
+
+[node name="left_weapon_manager" type="Marker2D" parent="."]
+z_index = -1
+position = Vector2(-6.3333335, -5.3333335)
+
+[node name="cannon" parent="left_weapon_manager" instance=ExtResource("2_g2els")]
+scale = Vector2(3, 3)
+recoil = 5.0
+
+[node name="right_weapon_manager" type="Marker2D" parent="."]
+z_index = -1
+position = Vector2(-5.666667, 5.333333)
+
+[node name="cannon2" parent="right_weapon_manager" instance=ExtResource("2_g2els")]
+visible = false
+scale = Vector2(3, 3)
+
+[node name="railgun" parent="right_weapon_manager" instance=ExtResource("3_dqkch")]

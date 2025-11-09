@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://c172adpju2yr5"]
+
+[ext_resource type="Script" uid="uid://cogn78lfa5tjs" path="res://scripts/laser.gd" id="1_a7dhc"]
+[ext_resource type="Texture2D" uid="uid://dkq1swbmmxmbq" path="res://assests/Bouncy Platform Long.png" id="1_xmihv"]
+[ext_resource type="PackedScene" uid="uid://cyqrws7q1mect" path="res://scenes/railgun.tscn" id="2_jjj73"]
+
+[node name="laser" type="RayCast2D"]
+target_position = Vector2(1000, 0)
+script = ExtResource("1_a7dhc")
+weapon_parent = ExtResource("2_jjj73")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 6.125226, 1)
+position = Vector2(503.75, 0)
+scale = Vector2(3.2892158, 0.31117272)
+texture = ExtResource("1_xmihv")
